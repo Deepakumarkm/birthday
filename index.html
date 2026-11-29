@@ -517,7 +517,8 @@ button {
         <button class="no-btn"
                 id="noBtn"
                 onclick="sayNo()"
-                onmouseover="runAway()">
+                onmouseover="runAway()"
+                onpointerdown="if (event.pointerType === 'touch') { event.preventDefault(); runAway(); }">
 
             NO 😜
 
