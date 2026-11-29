@@ -1,838 +1,730 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>For My Thangam ❤️</title>
+<title>Happy Birthday Thangam ❤️</title>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-
-/* RESET */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    min-height: 100%;
-    overflow-y: auto;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-}
-
 body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #f5d9ff, #ffd6e7);
     min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-
-    background: linear-gradient(
-        135deg,
-        #ff758c,
-        #ff7eb3,
-        #a18cd1
-    );
-
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-
     overflow-x: hidden;
-    overflow-y: auto;
-
-    padding: 20px 15px;
-    color: white;
+    color: #5c2447;
 }
-
-/* MAIN CONTAINER */
-
-.container {
-    width: 100%;
-    max-width: 480px;
-    min-height: 570px;
-    height: auto;
-
-    padding: 35px 25px;
-    margin: auto 0;
-
-    background: rgba(255,255,255,0.18);
-    backdrop-filter: blur(15px);
-
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 28px;
-
-    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
-
-    text-align: center;
-
-    position: relative;
-    z-index: 5;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* PAGE TRANSITIONS */
 
 .page {
+    min-height: 100vh;
+    width: 100%;
     display: none;
-    animation: fadeIn 0.7s ease;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    position: relative;
 }
 
 .page.active {
-    display: block;
+    display: flex;
+    animation: pageEnter 0.8s ease;
 }
 
-@keyframes fadeIn {
-
+@keyframes pageEnter {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
-/* HEADINGS */
-
-.emoji {
-    font-size: 65px;
-    margin-bottom: 15px;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-
-    50% {
-        transform: translateY(-12px);
-    }
-
+.card {
+    width: 100%;
+    max-width: 750px;
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(160,60,120,0.18);
+    border: 1px solid rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 2;
 }
 
 h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 8vw, 65px);
+    color: #d63384;
+    margin-bottom: 18px;
 }
 
 h2 {
-    font-size: 27px;
-    margin-bottom: 20px;
+    color: #c21870;
+    margin-bottom: 18px;
+    font-size: 25px;
 }
 
-.name {
-    font-size: 42px;
-    font-weight: bold;
-    color: #fff3a3;
-
-    text-shadow: 2px 3px 8px rgba(0,0,0,0.2);
-
-    margin: 15px 0;
-}
-
-.message {
-    font-size: 17px;
-    line-height: 1.8;
-    margin: 20px 0;
-}
-
-.highlight {
-    color: #fff3a3;
-    font-weight: bold;
-}
-
-/* BUTTONS */
-
-button {
-    border: none;
-    padding: 15px 28px;
-    border-radius: 30px;
-
+p {
     font-size: 16px;
-    font-weight: bold;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
 
-    cursor: pointer;
+.btn {
+    background: linear-gradient(135deg, #ff4f9a, #c445d9);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
     margin: 10px 5px;
-
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 6px 18px rgba(210,50,130,0.25);
     transition: 0.3s;
-    touch-action: manipulation;
 }
 
-.next-btn {
+.btn:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+.photo {
+    width: 220px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 7px solid white;
+    box-shadow: 0 10px 30px rgba(150,50,100,0.2);
+    margin: 15px auto 25px;
+    display: block;
+    animation: photoGlow 3s infinite alternate;
+}
+
+@keyframes photoGlow {
+    from {
+        box-shadow: 0 5px 20px rgba(255,80,150,0.2);
+    }
+    to {
+        box-shadow: 0 8px 35px rgba(255,80,150,0.55);
+    }
+}
+
+.polaroid {
+    display: inline-block;
     background: white;
-    color: #ff4f81;
+    padding: 12px 12px 35px;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    margin: 15px;
 }
 
-.next-btn:hover {
-    transform: scale(1.08);
-    background: #fff0f5;
+.polaroid img {
+    width: 190px;
+    height: 210px;
+    object-fit: cover;
 }
 
-.yes-btn {
-    background: #00c982;
-    color: white;
-    font-size: 20px;
-
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px auto;
+    max-width: 600px;
 }
 
-.yes-btn:hover {
-    transform: scale(1.12);
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: 0.4s;
 }
 
-.no-btn {
-    background: #ff4757;
-    color: white;
-    font-size: 18px;
+.gallery img:hover {
+    transform: scale(1.06) rotate(2deg);
+}
 
-    position: absolute;
+.letter {
+    background: #fff9fc;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: left;
+    line-height: 2;
+    box-shadow: inset 0 0 20px rgba(255,120,170,0.1);
+}
 
-    left: 50%;
-    top: 65px;
-
-    transform: translateX(-50%);
-
-    z-index: 10;
-    white-space: nowrap;
+.letter p {
+    margin-bottom: 12px;
 }
 
 .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    min-height: 65px;
+}
+
+.no-btn {
+    background: #777;
     position: relative;
-    height: 140px;
-    margin-top: 20px;
 }
 
-.footer {
-    font-size: 13px;
-    margin-top: 25px;
-    opacity: 0.9;
+.big-heart {
+    font-size: 65px;
+    display: inline-block;
+    animation: heartbeat 1.2s infinite;
 }
 
-/* FLOATING HEARTS */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
 
 .heart {
     position: fixed;
-    bottom: -40px;
-
-    animation: floatUp 7s linear infinite;
-
+    bottom: -30px;
+    color: #ff4f9a;
+    font-size: 22px;
     pointer-events: none;
     z-index: 1;
+    animation: floatHeart 7s linear forwards;
 }
 
-@keyframes floatUp {
-
+@keyframes floatHeart {
     0% {
-        transform: translateY(0) rotate(0);
+        transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
-
-    20% {
-        opacity: 1;
-    }
-
+    15% { opacity: 0.8; }
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
-
 }
 
-/* FINAL PAGE */
-
-.big-heart {
-    font-size: 85px;
-    animation: heartbeat 1s infinite;
+.petal {
+    position: fixed;
+    top: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fallPetal 8s linear forwards;
 }
 
-@keyframes heartbeat {
-
-    50% {
-        transform: scale(1.2);
+@keyframes fallPetal {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
     }
+    100% {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
 
+.page-number {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #a65a85;
+}
+
+.subscription {
+    background: #fff9fc;
+    border: 2px dashed #ec80b5;
+    border-radius: 20px;
+    padding: 22px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.subscription p {
+    margin-bottom: 10px;
 }
 
 .final-message {
     font-size: 18px;
-    line-height: 1.9;
-    margin-top: 20px;
+    color: #c21870;
+    font-weight: 600;
 }
 
-/* MOBILE RESPONSIVENESS */
-
-@media(max-width: 480px) {
-
-    body {
-        align-items: flex-start;
-        padding: 15px 10px;
+@media(max-width:600px) {
+    .card {
+        padding: 28px 18px;
     }
 
-    .container {
-        min-height: auto;
-        margin: 10px auto;
-        padding: 30px 20px;
+    .photo {
+        width: 190px;
+        height: 220px;
     }
 
-    .page {
-        padding-bottom: 15px;
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    h1 {
-        font-size: 30px;
+    .gallery img {
+        height: 150px;
     }
 
-    h2 {
-        font-size: 24px;
+    .letter {
+        padding: 18px;
     }
 
-    .name {
-        font-size: 36px;
+    p {
+        font-size: 14px;
     }
-
-    .message {
-        font-size: 15px;
-    }
-
-    .final-message {
-        font-size: 16px;
-    }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
+    <div class="card">
 
-<!-- PAGE 1: BIRTHDAY WISH -->
+        <div class="big-heart">❤️</div>
 
-<div class="page active" id="page1">
+        <h1>Happy Birthday Thangam!</h1>
 
-    <div class="emoji">🎂🎈</div>
+        <p>
+            To the most beautiful person in my life...<br>
+            Today is all about you, my love. 💕
+        </p>
 
-    <h1>Happy Birthday!</h1>
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600"
+        alt="Romantic couple">
 
-    <div class="name">Thangam ❤️</div>
+        <p>I've prepared something special for you. 🥰</p>
 
-    <p class="message">
+        <button class="btn" onclick="nextPage(2)">
+            Start Our Story ❤️
+        </button>
 
-        To the most beautiful woman in my world...
-
-        <br><br>
-
-        Today is not just your birthday.
-        It's the day my favourite person came
-        into this world.
-
-        <br><br>
-
-        I may not be a perfect husband,
-        but I promise to be the one who
-        loves you more with every passing day.
-
-        <br><br>
-
-        <span class="highlight">
-
-        You are my happiness, my home,
-        and my favourite forever. ❤️
-
-        </span>
-
-    </p>
-
-    <button class="next-btn" onclick="nextPage(2)">
-
-        Open Your Surprise 💌
-
-    </button>
-
-    <div class="footer">
-        Made with endless love, just for you ❤️
     </div>
-
-</div>
+    <div class="page-number">01 / 06</div>
+</section>
 
 
 <!-- PAGE 2: LOVE LETTER -->
+<section class="page" id="page2">
+    <div class="card">
 
-<div class="page" id="page2">
+        <h1>My Dearest Love</h1>
 
-    <div class="emoji">💑</div>
+        <div class="polaroid">
+            <img
+            src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600"
+            alt="Love">
+        </div>
 
-    <h2>Dear My Thangam...</h2>
+        <div class="letter">
 
-    <p class="message">
+            <p>My dear Thangam, ❤️</p>
 
-        Life gave me many beautiful things,
-        but you are my favourite blessing.
+            <p>
+                I don't know how to explain how much you mean to me.
+                You came into my life and made everything more beautiful.
+            </p>
 
-        <br><br>
+            <p>
+                Your smile makes my day better.
+                Your happiness means everything to me.
+                Even ordinary moments become special when I'm with you.
+            </p>
 
-        I love your smile, your anger,
-        your cute little fights,
-        your complaints and even
-        the way you argue with me! 😂
+            <p>
+                I may not be perfect, but I promise to keep loving you,
+                supporting you and standing beside you.
+            </p>
 
-        <br><br>
+            <p>
+                With all my love,<br>
+                Yours forever. ❤️
+            </p>
 
-        Sometimes I may irritate you.
-        Sometimes I may forget things.
-        Sometimes I may drive you crazy.
+        </div>
 
-        <br><br>
-
-        But one thing I will never forget...
-
-        <br><br>
-
-        <span class="highlight">
-
-        I CHOSE YOU, AND I WILL KEEP
-        CHOOSING YOU EVERY SINGLE DAY.
-
-        </span>
-
-        <br><br>
-
-        You are not just my wife.
-        You are my best friend,
-        my favourite headache,
-        and my forever love. ❤️
-
-    </p>
-
-    <button class="next-btn" onclick="nextPage(3)">
-
-        Wait... There's More! 😍
-
-    </button>
-
-</div>
-
-
-<!-- PAGE 3: SUSPENSE -->
-
-<div class="page" id="page3">
-
-    <div class="emoji">🤫💌</div>
-
-    <h2>Hold On, Thangam!</h2>
-
-    <p class="message">
-
-        Before you continue...
-
-        <br><br>
-
-        I have one very important question.
-
-        <br><br>
-
-        It's a serious question.
-
-        <br>
-        Very serious.
-
-        <br>
-        Life-changing serious! 😂
-
-        <br><br>
-
-        Your answer will decide
-        our future together.
-
-        <br><br>
-
-        <span class="highlight">
-
-        Are you ready for the question?
-
-        </span>
-
-    </p>
-
-    <button class="next-btn" onclick="nextPage(4)">
-
-        Okay, Ask Me! ❤️
-
-    </button>
-
-</div>
-
-
-<!-- PAGE 4: 7 LIFETIMES QUESTION -->
-
-<div class="page" id="page4">
-
-    <div class="emoji">🥹❤️</div>
-
-    <h2>My Biggest Question!</h2>
-
-    <p class="message">
-
-        My dear Thangam...
-
-        <br><br>
-
-        If I get another 7 lives...
-
-        <br><br>
-
-        <span class="highlight" style="font-size:23px;">
-
-        Will you choose me as your
-        husband in ALL 7 LIVES?
-
-        </span>
-
-        <br><br>
-
-        Don't worry...
-
-        I'll still be the same annoying person
-        in every lifetime! 😂
-
-    </p>
-
-    <div class="buttons">
-
-        <button class="yes-btn" onclick="sayYes()">
-
-            YES! ❤️
-
+        <button class="btn" onclick="nextPage(3)">
+            Next Surprise 💌
         </button>
 
-        <button class="no-btn"
-                id="noBtn"
-                onclick="sayNo()"
-                onmouseover="runAway()"
-                onpointerdown="if (event.pointerType === 'touch') { event.preventDefault(); runAway(); }">
+    </div>
+    <div class="page-number">02 / 06</div>
+</section>
 
-            NO 😜
 
+<!-- PAGE 3: MEMORIES GALLERY -->
+<section class="page" id="page3">
+    <div class="card">
+
+        <h1>Our Beautiful Memories</h1>
+
+        <p>
+            Every picture tells a story.<br>
+            Every memory has a special place in my heart. ❤️
+        </p>
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500" alt="Memory 1">
+
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500" alt="Memory 2">
+
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" alt="Memory 3">
+
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500" alt="Memory 4">
+
+            <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=500" alt="Memory 5">
+
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=500" alt="Memory 6">
+
+        </div>
+
+        <p>
+            And my favourite memory is still the next one we create together. 💗
+        </p>
+
+        <button class="btn" onclick="nextPage(4)">
+            Continue ❤️
+        </button>
+
+    </div>
+    <div class="page-number">03 / 06</div>
+</section>
+
+
+<!-- PAGE 4: SUSPENSE -->
+<section class="page" id="page4">
+    <div class="card">
+
+        <div class="big-heart">💝</div>
+
+        <h1>One Little Question...</h1>
+
+        <p>
+            Do you know how lucky I am to have you?
+        </p>
+
+        <p>
+            If I could choose someone to love in every lifetime,
+            I would choose you again and again.
+        </p>
+
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600"
+        alt="Our love">
+
+        <button class="btn" onclick="nextPage(5)">
+            There's More... 😍
+        </button>
+
+    </div>
+    <div class="page-number">04 / 06</div>
+</section>
+
+
+<!-- PAGE 5: YES OR NO -->
+<section class="page" id="page5">
+    <div class="card">
+
+        <div class="big-heart">❤️</div>
+
+        <h1>Seven Lifetimes?</h1>
+
+        <h2>Will you stay with me for 7 lifetimes?</h2>
+
+        <p>
+            I want to hold your hand in every lifetime,
+            laugh with you in every lifetime
+            and fall in love with you all over again. 🥰
+        </p>
+
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600"
+        alt="Together forever">
+
+        <div class="buttons">
+
+            <button class="btn" onclick="sayYes()">
+                YES ❤️
+            </button>
+
+            <button class="btn no-btn" id="noBtn">
+                NO 🙈
+            </button>
+
+        </div>
+
+        <p id="answerMessage"></p>
+
+    </div>
+    <div class="page-number">05 / 06</div>
+</section>
+
+
+<!-- PAGE 6: ORIGINAL SUBSCRIPTION SURPRISE -->
+<section class="page" id="page6">
+    <div class="card">
+
+        <div class="big-heart">❤️</div>
+
+        <h1>YAYYYYY! 🥰</h1>
+
+        <h2>Congratulations, Thangam!</h2>
+
+        <p>
+            Your husband subscription has been successfully renewed! 😂❤️
+        </p>
+
+        <div class="subscription">
+
+            <h2>💍 Husband Subscription</h2>
+
+            <p>✅ <b>Subscription Status:</b> Successfully Renewed</p>
+
+            <p>❤️ <b>Validity:</b> 7 MORE LIFETIMES!</p>
+
+            <p>🚫 <b>Cancellation:</b> NOT ALLOWED.</p>
+
+            <p>💸 <b>Refund:</b> NOT POSSIBLE.</p>
+
+            <p>☎️ <b>Customer Support:</b> Your Husband 😂</p>
+
+            <p>♾️ <b>Auto Renewal:</b> Forever!</p>
+
+        </div>
+
+        <p>
+            One lifetime is not enough to love you.
+            Even seven lifetimes wouldn't be enough.
+            I want to keep choosing you, loving you
+            and holding your hand forever. ❤️
+        </p>
+
+        <h2>Happy Birthday, My Love! 🎂</h2>
+
+        <p class="final-message">
+            Indha jenmam mattum illa,<br>
+            ella jenmathulayum nee dhaan en pondatti! ❤️
+        </p>
+
+        <br>
+
+        <h2>Forever Yours... 💕</h2>
+
+        <h1>With Love ❤️</h1>
+
+        <button class="btn" onclick="restartStory()">
+            Watch Again 💕
         </button>
 
     </div>
 
-    <p class="footer" id="questionFooter">
-
-        Choose wisely, Madam! 😂
-
-    </p>
-
-</div>
-
-
-<!-- PAGE 5: FINAL SURPRISE -->
-
-<div class="page" id="page5">
-
-    <div class="big-heart">❤️</div>
-
-    <h1>YAYYYYY! 🥰</h1>
-
-    <div class="name">My Thangam!</div>
-
-    <p class="final-message">
-
-        Congratulations! 😂
-
-        <br><br>
-
-        Your husband subscription
-        has been successfully renewed!
-
-        <br><br>
-
-        <span class="highlight">
-
-        Validity: 7 MORE LIFETIMES! 💍
-
-        <br><br>
-
-        Cancellation: NOT ALLOWED.
-
-        <br>
-
-        Refund: NOT POSSIBLE.
-
-        <br>
-
-        Customer Support: Your Husband 😂
-
-        </span>
-
-        <br><br>
-
-        Jokes apart, my love...
-
-        <br><br>
-
-        I don't need 7 lives to love you.
-
-        Even one lifetime with you
-        is worth more than a thousand
-        lifetimes without you.
-
-        <br><br>
-
-        I'll love you when we're young,
-        I'll love you when we're old,
-        and I'll still fight with you
-        over silly things! ❤️
-
-        <br><br>
-
-        <b>Happy Birthday, My Love! ❤️</b>
-
-        <br><br>
-
-        Forever yours... 💕
-
-        <br>
-
-        Deepak ❤️
-
-    </p>
-
-    <button class="next-btn" onclick="celebrateAgain()">
-
-        More Love! 💕
-
-    </button>
-
-</div>
-
-</div>
+    <div class="page-number">06 / 06</div>
+</section>
 
 
 <script>
 
-/* PAGE NAVIGATION */
+// PAGE NAVIGATION
 
-function nextPage(number) {
+function nextPage(pageNumber) {
 
-    document.querySelectorAll('.page').forEach(page => {
-
-        page.classList.remove('active');
-
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
     });
 
-    document.getElementById('page' + number)
-        .classList.add('active');
+    document.getElementById("page" + pageNumber).classList.add("active");
 
-    // Reset scroll position when changing pages
     window.scrollTo({
         top: 0,
-        behavior: 'smooth'
-    });
-
-    confetti({
-        particleCount: 80,
-        spread: 90,
-        origin: { y: 0.7 }
+        behavior: "smooth"
     });
 
 }
 
 
-/* NO BUTTON RUNS AWAY */
+// RESTART STORY
 
-let noAttempts = 0;
+function restartStory() {
 
-function runAway() {
+    nextPage(1);
 
-    const button = document.getElementById('noBtn');
+    const noButton = document.getElementById("noBtn");
 
-    noAttempts++;
+    noButton.style.position = "relative";
+    noButton.style.left = "";
+    noButton.style.top = "";
+    noButton.style.zIndex = "";
 
-    // Move the button using its actual rendered size, with safe
-    // margins so it always remains completely inside the viewport.
-    button.style.position = 'fixed';
-    button.style.transform = 'none';
-    button.style.right = 'auto';
-    button.style.bottom = 'auto';
-
-    const margin = 16;
-    const buttonWidth = button.getBoundingClientRect().width;
-    const buttonHeight = button.getBoundingClientRect().height;
-
-    const maxX = Math.max(margin, window.innerWidth - buttonWidth - margin);
-    const maxY = Math.max(margin, window.innerHeight - buttonHeight - margin);
-
-    const x = margin + Math.random() * Math.max(0, maxX - margin);
-    const y = margin + Math.random() * Math.max(0, maxY - margin);
-
-    button.style.left = Math.round(x) + 'px';
-    button.style.top = Math.round(y) + 'px';
-
-    const messages = [
-        "Nope! 😂",
-        "Catch me first! 😜",
-        "Not so easy, madam! ❤️",
-        "Think again! 😂",
-        "Your husband is permanent! 💍"
-    ];
-
-    document.getElementById('questionFooter').innerText =
-        messages[Math.min(noAttempts - 1, messages.length - 1)];
+    document.getElementById("answerMessage").innerHTML = "";
 
 }
 
-// If the screen rotates or its size changes, keep the NO button visible.
-window.addEventListener('resize', () => {
-    const button = document.getElementById('noBtn');
 
-    if (button && button.style.position === 'fixed') {
-        const margin = 16;
-        const rect = button.getBoundingClientRect();
-        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
-        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+// NO BUTTON - RUN AWAY EFFECT
 
-        button.style.left = Math.min(Math.max(margin, rect.left), maxX) + 'px';
-        button.style.top = Math.min(Math.max(margin, rect.top), maxY) + 'px';
-    }
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = Math.max(10, window.innerWidth - buttonWidth - 20);
+    const maxY = Math.max(10, window.innerHeight - buttonHeight - 20);
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.zIndex = "9999";
+
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(event) {
+
+    event.preventDefault();
+    moveNoButton();
+
+});
+
+noBtn.addEventListener("click", function(event) {
+
+    event.preventDefault();
+    moveNoButton();
+
 });
 
 
-/* IF SHE CLICKS NO */
-
-function sayNo() {
-
-    alert(
-        "TOO LATE, MADAM! 😂❤️\n\n" +
-        "You are already booked with me for 7 lifetimes!\n\n" +
-        "No cancellation allowed. Your husband is permanent! 💍"
-    );
-
-    runAway();
-
-}
-
-
-/* IF SHE CLICKS YES */
+// YES BUTTON - CELEBRATION AND FINAL PAGE
 
 function sayYes() {
 
-    nextPage(5);
+    document.getElementById("answerMessage").innerHTML =
+        "Yayyyyy! ❤️ I choose you in every lifetime, Thangam! 😘";
 
-    const duration = 5000;
-    const end = Date.now() + duration;
-
-    (function frame() {
+    if (typeof confetti === "function") {
 
         confetti({
-            particleCount: 10,
+            particleCount: 180,
             spread: 100,
-            startVelocity: 45,
-            origin: {
-                x: Math.random(),
-                y: Math.random() * 0.6
-            }
+            origin: { y: 0.6 }
         });
 
-        if (Date.now() < end) {
+        setTimeout(() => {
 
-            requestAnimationFrame(frame);
+            confetti({
+                particleCount: 120,
+                spread: 120,
+                origin: { y: 0.5 }
+            });
 
-        }
+        }, 500);
 
-    })();
+    }
 
-    confetti({
-        particleCount: 300,
-        spread: 160,
-        origin: { y: 0.6 }
-    });
+    setTimeout(() => {
 
-}
+        nextPage(6);
 
-
-/* MORE LOVE BUTTON */
-
-function celebrateAgain() {
-
-    confetti({
-        particleCount: 300,
-        spread: 180,
-        startVelocity: 50,
-        origin: { y: 0.6 }
-    });
+    }, 2000);
 
 }
 
 
-/* FLOATING HEARTS */
+// FLOATING HEARTS
 
 function createHeart() {
 
-    const heart = document.createElement('div');
+    const heart = document.createElement("div");
 
-    heart.className = 'heart';
+    heart.className = "heart";
 
-    const emojis = [
-        '❤️',
-        '💕',
-        '💖',
-        '💗',
-        '💘',
-        '🥰',
-        '✨'
+    heart.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][
+        Math.floor(Math.random() * 5)
     ];
 
-    heart.innerHTML =
-        emojis[Math.floor(Math.random() * emojis.length)];
-
-    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.left = Math.random() * 100 + "vw";
 
     heart.style.fontSize =
-        (15 + Math.random() * 25) + 'px';
+        (15 + Math.random() * 25) + "px";
 
     heart.style.animationDuration =
-        (4 + Math.random() * 5) + 's';
+        (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(heart);
 
     setTimeout(() => {
-
         heart.remove();
-
-    }, 9000);
+    }, 10000);
 
 }
 
-setInterval(createHeart, 400);
+setInterval(createHeart, 500);
 
 
-/* INITIAL CONFETTI */
+// FALLING ROSE PETALS
 
-window.addEventListener('load', () => {
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = "🌸";
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        (15 + Math.random() * 15) + "px";
+
+    petal.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
 
     setTimeout(() => {
+        petal.remove();
+    }, 10000);
 
-        confetti({
-            particleCount: 150,
-            spread: 120,
-            origin: { y: 0.6 }
-        });
+}
 
-    }, 500);
-
-});
+setInterval(createPetal, 1000);
 
 </script>
 
 </body>
 </html>
+```
