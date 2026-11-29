@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Thangam ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 15px;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 570px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.7s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.name {
+    font-size: 42px;
+    font-weight: bold;
+    color: #fff3a3;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+    margin: 15px 0;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.highlight {
+    color: #fff3a3;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+.next-btn {
+    background: white;
+    color: #ff4f81;
+}
+
+.next-btn:hover {
+    transform: scale(1.08);
+    background: #fff0f5;
+}
+
+.yes-btn {
+    background: #00c982;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.no-btn {
+    background: #ff4757;
+    color: white;
+    font-size: 18px;
+    position: absolute;
+    left: 50%;
+    top: 65px;
+    transform: translateX(-50%);
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.buttons {
+    position: relative;
+    height: 140px;
+    margin-top: 20px;
+}
+
+.yes-btn:hover {
+    transform: scale(1.12);
+}
+
+.footer {
+    font-size: 13px;
+    margin-top: 25px;
+    opacity: 0.9;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.big-heart {
+    font-size: 85px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.final-message {
+    font-size: 18px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+@media(max-width:480px) {
+    .container {
+        min-height: 550px;
+        padding: 30px 20px;
+    }
+
+    h1 { font-size: 30px; }
+    h2 { font-size: 24px; }
+    .name { font-size: 36px; }
+    .message { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+    <div class="emoji">🎂🎈</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="name">Thangam ❤️</div>
+
+    <p class="message">
+        To the most beautiful woman in my world...
+
+        <br><br>
+
+        Today is not just your birthday.
+        It's the day my favourite person came
+        into this world.
+
+        <br><br>
+
+        I may not be a perfect husband,
+        but I promise to be the one who
+        loves you more with every passing day.
+
+        <br><br>
+
+        <span class="highlight">
+        You are my happiness, my home,
+        and my favourite forever. ❤️
+        </span>
+    </p>
+
+    <button class="next-btn" onclick="nextPage(2)">
+        Open Your Surprise 💌
+    </button>
+
+    <div class="footer">
+        Made with endless love, just for you ❤️
+    </div>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+    <div class="emoji">💑</div>
+
+    <h2>Dear My Thangam...</h2>
+
+    <p class="message">
+
+        Life gave me many beautiful things,
+        but you are my favourite blessing.
+
+        <br><br>
+
+        I love your smile, your anger,
+        your cute little fights,
+        your complaints and even
+        the way you argue with me! 😂
+
+        <br><br>
+
+        Sometimes I may irritate you.
+        Sometimes I may forget things.
+        Sometimes I may drive you crazy.
+
+        <br><br>
+
+        But one thing I will never forget...
+
+        <br><br>
+
+        <span class="highlight">
+        I CHOSE YOU, AND I WILL KEEP
+        CHOOSING YOU EVERY SINGLE DAY.
+        </span>
+
+        <br><br>
+
+        You are not just my wife.
+        You are my best friend,
+        my favourite headache,
+        and my forever love. ❤️
+
+    </p>
+
+    <button class="next-btn" onclick="nextPage(3)">
+        Wait... There's More! 😍
+    </button>
+
+</div>
+
+
+<!-- PAGE 3 - SUSPENSE -->
+
+<div class="page" id="page3">
+
+    <div class="emoji">🤫💌</div>
+
+    <h2>Hold On, Thangam!</h2>
+
+    <p class="message">
+
+        Before you continue...
+
+        <br><br>
+
+        I have one very important question.
+
+        <br><br>
+
+        It's a serious question.
+
+        <br>
+        Very serious.
+
+        <br>
+        Life-changing serious! 😂
+
+        <br><br>
+
+        Your answer will decide
+        our future together.
+
+        <br><br>
+
+        <span class="highlight">
+        Are you ready for the question?
+        </span>
+
+    </p>
+
+    <button class="next-btn" onclick="nextPage(4)">
+        Okay, Ask Me! ❤️
+    </button>
+
+</div>
+
+
+<!-- PAGE 4 - THE FUNNY QUESTION -->
+
+<div class="page" id="page4">
+
+    <div class="emoji">🥹❤️</div>
+
+    <h2>My Biggest Question!</h2>
+
+    <p class="message">
+
+        My dear Thangam...
+
+        <br><br>
+
+        If I get another 7 lives...
+
+        <br><br>
+
+        <span class="highlight" style="font-size:23px;">
+
+        Will you choose me as your
+        husband in ALL 7 LIVES?
+
+        </span>
+
+        <br><br>
+
+        Don't worry...
+
+        I'll still be the same annoying person
+        in every lifetime! 😂
+
+    </p>
+
+    <div class="buttons">
+
+        <button class="yes-btn" onclick="sayYes()">
+            YES! ❤️
+        </button>
+
+        <button class="no-btn" id="noBtn"
+            onclick="sayNo()"
+            onmouseover="runAway()"
+            ontouchstart="runAway()">
+            NO 😜
+        </button>
+
+    </div>
+
+    <p class="footer" id="questionFooter">
+        Choose wisely, Madam! 😂
+    </p>
+
+</div>
+
+
+<!-- PAGE 5 - FINAL -->
+
+<div class="page" id="page5">
+
+    <div class="big-heart">❤️</div>
+
+    <h1>YAYYYYY! 🥰</h1>
+
+    <div class="name">My Thangam!</div>
+
+    <p class="final-message">
+
+        Congratulations! 😂
+
+        <br><br>
+
+        Your husband subscription
+        has been successfully renewed!
+
+        <br><br>
+
+        <span class="highlight">
+        Validity: 7 MORE LIFETIMES! 💍
+
+        <br><br>
+
+        Cancellation: NOT ALLOWED.
+
+        <br>
+
+        Refund: NOT POSSIBLE.
+
+        <br>
+
+        Customer Support: Your Husband 😂
+        </span>
+
+        <br><br>
+
+        Jokes apart, my love...
+
+        <br><br>
+
+        I don't need 7 lives to love you.
+
+        Even one lifetime with you
+        is worth more than a thousand
+        lifetimes without you.
+
+        <br><br>
+
+        I'll love you when we're young,
+        I'll love you when we're old,
+        and I'll still fight with you
+        over silly things! ❤️
+
+        <br><br>
+
+        <b>Happy Birthday, My Love! ❤️</b>
+
+        <br><br>
+
+        Forever yours... 💕
+
+        <br>
+        Deepakumar ❤️
+
+    </p>
+
+    <button class="next-btn" onclick="celebrateAgain()">
+        More Love! 💕
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function nextPage(number) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + number)
+        .classList.add('active');
+
+    confetti({
+        particleCount: 80,
+        spread: 90,
+        origin: { y: 0.7 }
+    });
+
+}
+
+
+// NO BUTTON RUNS AWAY
+
+let noAttempts = 0;
+
+function runAway() {
+
+    const button = document.getElementById('noBtn');
+
+    noAttempts++;
+
+    // Move the button to random screen positions
+
+    button.style.position = 'fixed';
+    button.style.transform = 'none';
+
+    const maxX = window.innerWidth - button.offsetWidth - 15;
+    const maxY = window.innerHeight - button.offsetHeight - 15;
+
+    const x = Math.max(10, Math.random() * maxX);
+    const y = Math.max(10, Math.random() * maxY);
+
+    button.style.left = x + 'px';
+    button.style.top = y + 'px';
+
+    const messages = [
+        "Nope! 😂",
+        "Catch me first! 😜",
+        "Not so easy, madam! ❤️",
+        "Think again! 😂",
+        "Your husband is permanent! 💍"
+    ];
+
+    document.getElementById('questionFooter').innerText =
+        messages[Math.min(noAttempts - 1, messages.length - 1)];
+
+}
+
+
+// IF SHE CLICKS NO
+
+function sayNo() {
+
+    alert(
+        "TOO LATE, MADAM! 😂❤️\n\n" +
+        "You are already booked with me for 7 lifetimes!\n\n" +
+        "No cancellation allowed. Your husband is permanent! 💍"
+    );
+
+    runAway();
+
+}
+
+
+// IF SHE CLICKS YES
+
+function sayYes() {
+
+    nextPage(5);
+
+    const duration = 5000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 10,
+            spread: 100,
+            startVelocity: 45,
+            origin: {
+                x: Math.random(),
+                y: Math.random() * 0.6
+            }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+
+    confetti({
+        particleCount: 300,
+        spread: 160,
+        origin: { y: 0.6 }
+    });
+
+}
+
+
+// MORE LOVE BUTTON
+
+function celebrateAgain() {
+
+    confetti({
+        particleCount: 300,
+        spread: 180,
+        startVelocity: 50,
+        origin: { y: 0.6 }
+    });
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+
+    const emojis = ['❤️','💕','💖','💗','💘','🥰','✨'];
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + 'px';
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+
+}
+
+setInterval(createHeart, 400);
+
+
+// INITIAL CONFETTI
+
+window.addEventListener('load', () => {
+
+    setTimeout(() => {
+
+        confetti({
+            particleCount: 150,
+            spread: 120,
+            origin: { y: 0.6 }
+        });
+
+    }, 500);
+
+});
+
+</script>
+
+</body>
+</html>
