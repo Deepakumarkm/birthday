@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,9 +306,7 @@ p {
 <!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
     <div class="card">
-
         <div class="big-heart">❤️</div>
-
         <h1>Happy Birthday Thangam!</h1>
 
         <p>
@@ -326,7 +323,6 @@ p {
         <button class="btn" onclick="nextPage(2)">
             Start Our Story ❤️
         </button>
-
     </div>
     <div class="page-number">01 / 06</div>
 </section>
@@ -335,7 +331,6 @@ p {
 <!-- PAGE 2: LOVE LETTER -->
 <section class="page" id="page2">
     <div class="card">
-
         <h1>My Dearest Love</h1>
 
         <div class="polaroid">
@@ -345,7 +340,6 @@ p {
         </div>
 
         <div class="letter">
-
             <p>My dear Thangam, ❤️</p>
 
             <p>
@@ -368,13 +362,11 @@ p {
                 With all my love,<br>
                 Yours forever. ❤️
             </p>
-
         </div>
 
         <button class="btn" onclick="nextPage(3)">
             Next Surprise 💌
         </button>
-
     </div>
     <div class="page-number">02 / 06</div>
 </section>
@@ -383,7 +375,6 @@ p {
 <!-- PAGE 3: MEMORIES GALLERY -->
 <section class="page" id="page3">
     <div class="card">
-
         <h1>Our Beautiful Memories</h1>
 
         <p>
@@ -392,19 +383,12 @@ p {
         </p>
 
         <div class="gallery">
-
             <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500" alt="Memory 1">
-
             <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500" alt="Memory 2">
-
             <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" alt="Memory 3">
-
             <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500" alt="Memory 4">
-
             <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=500" alt="Memory 5">
-
             <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=500" alt="Memory 6">
-
         </div>
 
         <p>
@@ -414,7 +398,6 @@ p {
         <button class="btn" onclick="nextPage(4)">
             Continue ❤️
         </button>
-
     </div>
     <div class="page-number">03 / 06</div>
 </section>
@@ -423,7 +406,6 @@ p {
 <!-- PAGE 4: SUSPENSE -->
 <section class="page" id="page4">
     <div class="card">
-
         <div class="big-heart">💝</div>
 
         <h1>One Little Question...</h1>
@@ -444,7 +426,6 @@ p {
         <button class="btn" onclick="nextPage(5)">
             There's More... 😍
         </button>
-
     </div>
     <div class="page-number">04 / 06</div>
 </section>
@@ -453,7 +434,6 @@ p {
 <!-- PAGE 5: YES OR NO -->
 <section class="page" id="page5">
     <div class="card">
-
         <div class="big-heart">❤️</div>
 
         <h1>Seven Lifetimes?</h1>
@@ -471,7 +451,6 @@ p {
         alt="Together forever">
 
         <div class="buttons">
-
             <button class="btn" onclick="sayYes()">
                 YES ❤️
             </button>
@@ -479,20 +458,17 @@ p {
             <button class="btn no-btn" id="noBtn">
                 NO 🙈
             </button>
-
         </div>
 
         <p id="answerMessage"></p>
-
     </div>
     <div class="page-number">05 / 06</div>
 </section>
 
 
-<!-- PAGE 6: ORIGINAL SUBSCRIPTION SURPRISE -->
+<!-- PAGE 6: FINAL SUBSCRIPTION SURPRISE -->
 <section class="page" id="page6">
     <div class="card">
-
         <div class="big-heart">❤️</div>
 
         <h1>YAYYYYY! 🥰</h1>
@@ -504,21 +480,14 @@ p {
         </p>
 
         <div class="subscription">
-
             <h2>💍 Husband Subscription</h2>
 
             <p>✅ <b>Subscription Status:</b> Successfully Renewed</p>
-
             <p>❤️ <b>Validity:</b> 7 MORE LIFETIMES!</p>
-
             <p>🚫 <b>Cancellation:</b> NOT ALLOWED.</p>
-
             <p>💸 <b>Refund:</b> NOT POSSIBLE.</p>
-
             <p>☎️ <b>Customer Support:</b> Your Husband 😂</p>
-
             <p>♾️ <b>Auto Renewal:</b> Forever!</p>
-
         </div>
 
         <p>
@@ -544,7 +513,6 @@ p {
         <button class="btn" onclick="restartStory()">
             Watch Again 💕
         </button>
-
     </div>
 
     <div class="page-number">06 / 06</div>
@@ -556,7 +524,6 @@ p {
 // PAGE NAVIGATION
 
 function nextPage(pageNumber) {
-
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
@@ -567,14 +534,12 @@ function nextPage(pageNumber) {
         top: 0,
         behavior: "smooth"
     });
-
 }
 
 
 // RESTART STORY
 
 function restartStory() {
-
     nextPage(1);
 
     const noButton = document.getElementById("noBtn");
@@ -585,7 +550,6 @@ function restartStory() {
     noButton.style.zIndex = "";
 
     document.getElementById("answerMessage").innerHTML = "";
-
 }
 
 
@@ -594,7 +558,6 @@ function restartStory() {
 const noBtn = document.getElementById("noBtn");
 
 function moveNoButton() {
-
     const buttonWidth = noBtn.offsetWidth;
     const buttonHeight = noBtn.offsetHeight;
 
@@ -608,35 +571,28 @@ function moveNoButton() {
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
     noBtn.style.zIndex = "9999";
-
 }
 
 noBtn.addEventListener("mouseenter", moveNoButton);
 
 noBtn.addEventListener("touchstart", function(event) {
-
     event.preventDefault();
     moveNoButton();
-
 });
 
 noBtn.addEventListener("click", function(event) {
-
     event.preventDefault();
     moveNoButton();
-
 });
 
 
 // YES BUTTON - CELEBRATION AND FINAL PAGE
 
 function sayYes() {
-
     document.getElementById("answerMessage").innerHTML =
         "Yayyyyy! ❤️ I choose you in every lifetime, Thangam! 😘";
 
     if (typeof confetti === "function") {
-
         confetti({
             particleCount: 180,
             spread: 100,
@@ -644,30 +600,23 @@ function sayYes() {
         });
 
         setTimeout(() => {
-
             confetti({
                 particleCount: 120,
                 spread: 120,
                 origin: { y: 0.5 }
             });
-
         }, 500);
-
     }
 
     setTimeout(() => {
-
         nextPage(6);
-
     }, 2000);
-
 }
 
 
 // FLOATING HEARTS
 
 function createHeart() {
-
     const heart = document.createElement("div");
 
     heart.className = "heart";
@@ -677,19 +626,14 @@ function createHeart() {
     ];
 
     heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.fontSize =
-        (15 + Math.random() * 25) + "px";
-
-    heart.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(heart);
 
     setTimeout(() => {
         heart.remove();
     }, 10000);
-
 }
 
 setInterval(createHeart, 500);
@@ -698,27 +642,20 @@ setInterval(createHeart, 500);
 // FALLING ROSE PETALS
 
 function createPetal() {
-
     const petal = document.createElement("div");
 
     petal.className = "petal";
-
     petal.innerHTML = "🌸";
 
     petal.style.left = Math.random() * 100 + "vw";
-
-    petal.style.fontSize =
-        (15 + Math.random() * 15) + "px";
-
-    petal.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
+    petal.style.fontSize = (15 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(petal);
 
     setTimeout(() => {
         petal.remove();
     }, 10000);
-
 }
 
 setInterval(createPetal, 1000);
@@ -727,4 +664,3 @@ setInterval(createPetal, 1000);
 
 </body>
 </html>
-```
