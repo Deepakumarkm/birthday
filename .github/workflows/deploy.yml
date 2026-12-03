@@ -30,16 +30,15 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Check Website Files
+      - name: Check Files
         run: |
-          echo "Checking website files..."
+          pwd
           ls -la
           test -f index.html
 
       - name: Upload Website Files
         uses: actions/upload-pages-artifact@v5
         with:
-          name: github-pages
           path: '.'
 
       - name: Deploy Website
